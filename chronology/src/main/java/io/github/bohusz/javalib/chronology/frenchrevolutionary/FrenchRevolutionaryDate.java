@@ -21,6 +21,9 @@ public final class FrenchRevolutionaryDate implements ChronoLocalDate, Serializa
     private static final int MONTHS_PER_YEAR = 13;
     private static final int DAYS_PER_STANDARD_MONTH = 30;
     private static final long DAYS_PER_LEAP_CYCLE = 1461L;
+    private static final int[] YEAR_LENGTHS_IN_CYCLE = {
+        DAYS_PER_COMMON_YEAR, DAYS_PER_COMMON_YEAR, DAYS_PER_LEAP_YEAR, DAYS_PER_COMMON_YEAR
+    };
 
     private final int year;
     private final int month;
@@ -65,8 +68,7 @@ public final class FrenchRevolutionaryDate implements ChronoLocalDate, Serializa
         long cycle = daysSinceEpoch / DAYS_PER_LEAP_CYCLE;
         int resolvedYear = Math.toIntExact(cycle * 4L + 1L);
         int dayOfCycle = (int) (daysSinceEpoch % DAYS_PER_LEAP_CYCLE);
-        int[] yearLengths = {DAYS_PER_COMMON_YEAR, DAYS_PER_COMMON_YEAR, DAYS_PER_LEAP_YEAR, DAYS_PER_COMMON_YEAR};
-        for (int yearLength : yearLengths) {
+        for (int yearLength : YEAR_LENGTHS_IN_CYCLE) {
             if (dayOfCycle < yearLength) {
                 return ofYearDay(resolvedYear, dayOfCycle + 1);
             }
@@ -274,9 +276,8 @@ public final class FrenchRevolutionaryDate implements ChronoLocalDate, Serializa
         long completedCycles = yearsBefore / 4L;
         int yearInCycle = (int) (yearsBefore % 4L);
         long days = completedCycles * DAYS_PER_LEAP_CYCLE;
-        int[] yearLengths = {DAYS_PER_COMMON_YEAR, DAYS_PER_COMMON_YEAR, DAYS_PER_LEAP_YEAR, DAYS_PER_COMMON_YEAR};
         for (int index = 0; index < yearInCycle; index++) {
-            days += yearLengths[index];
+            days += YEAR_LENGTHS_IN_CYCLE[index];
         }
         return FRENCH_REVOLUTIONARY_EPOCH_DAY + days + getDayOfYear() - 1L;
     }

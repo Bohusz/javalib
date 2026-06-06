@@ -85,7 +85,7 @@ public final class FrenchRevolutionaryChronology extends AbstractChronology impl
     public ValueRange range(ChronoField field) {
         switch (field) {
             case DAY_OF_MONTH:
-                return ValueRange.of(1, 30);
+                return ValueRange.of(1, 5, 30);
             case DAY_OF_YEAR:
                 return ValueRange.of(1, 365, 366);
             case MONTH_OF_YEAR:
