@@ -7,7 +7,6 @@ import java.time.temporal.TemporalAccessor;
 import java.time.temporal.UnsupportedTemporalTypeException;
 import java.time.temporal.ValueRange;
 import java.time.chrono.AbstractChronology;
-import java.time.chrono.ChronoLocalDate;
 import java.time.chrono.Era;
 import java.util.List;
 
@@ -100,11 +99,5 @@ public final class FrenchRevolutionaryChronology extends AbstractChronology impl
             default:
                 throw new UnsupportedTemporalTypeException("Unsupported field: " + field);
         }
-    }
-
-    @Override
-    public ChronoLocalDate resolveDate(java.util.Map<java.time.temporal.TemporalField, Long> fieldValues,
-                                       java.time.format.ResolverStyle resolverStyle) {
-        return super.resolveDate(fieldValues, resolverStyle);
     }
 }
